@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberBot Nexus | Premium Discord Bot Development</title>
+    <meta
+      name="description"
+      content="CyberBot Nexus builds premium custom Discord bots with support plans, automation systems, clean moderation tools, and streamlined order intake."
+    />
+    <style>
+      :root {
+        --bg: #06131d;
+        --bg-deep: #030910;
+        --panel: rgba(7, 20, 31, 0.82);
+        --line: rgba(130, 195, 255, 0.12);
+        --text: #ebf6ff;
+        --muted: #91aac2;
+        --cyan: #58f3d0;
+        --blue: #67a7ff;
+        --gold: #ffcf68;
+        --rose: #ff8da8;
+        --shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+        --max: 1200px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Bahnschrift, "Segoe UI", Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 10% 14%, rgba(88, 243, 208, 0.16), transparent 24%),
+          radial-gradient(circle at 88% 10%, rgba(103, 167, 255, 0.18), transparent 26%),
+          radial-gradient(circle at 80% 76%, rgba(255, 141, 168, 0.1), transparent 20%),
+          linear-gradient(145deg, #02060d 0%, #06121b 48%, #091a28 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 54px 54px;
+        mask-image: radial-gradient(circle at center, black 36%, transparent 92%);
+        opacity: 0.35;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        width: min(calc(100% - 28px), var(--max));
+        margin: 0 auto;
+        padding: 22px 0 56px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .topbar,
+      .hero,
+      .card,
+      .plan,
+      .banner {
+        background: linear-gradient(180deg, rgba(11, 26, 40, 0.9), rgba(5, 14, 24, 0.9));
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 22px;
+        border-radius: 999px;
+        position: sticky;
+        top: 14px;
+        z-index: 10;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .mark {
+        width: 56px;
+        height: 56px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        font-weight: 800;
+        color: #041018;
+        background: linear-gradient(135deg, var(--cyan), var(--blue), var(--gold));
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.72rem;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+
+      .topnav,
+      .hero-actions,
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .topnav a {
+        color: var(--muted);
+        padding: 10px 14px;
+        border-radius: 999px;
+      }
+
+      .hero {
+        margin-top: 26px;
+        border-radius: 34px;
+        overflow: hidden;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        padding: 36px;
+      }
+
+      .hero-copy h2 {
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        line-height: 0.94;
+        max-width: 11ch;
+        color: #fbfdff;
+      }
+
+      .lead,
+      .muted,
+      li {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .lead {
+        margin-top: 18px;
+        max-width: 60ch;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+
+      .primary {
+        color: #041018;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+      }
+
+      .secondary {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-side,
+      .grid-3,
+      .grid-4,
+      .grid-2 {
+        display: grid;
+        gap: 18px;
+      }
+
+      .hero-side .card,
+      .card,
+      .plan,
+      .banner {
+        border-radius: 28px;
+        padding: 24px;
+      }
+
+      .card-label {
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.74rem;
+      }
+
+      .list,
+      .compact {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .list li,
+      .compact li {
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .list li:last-child,
+      .compact li:last-child {
+        border-bottom: 0;
+      }
+
+      .section {
+        margin-top: 28px;
+      }
+
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 20px;
+      }
+
+      .section-head h3 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: #fbfdff;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .price {
+        margin-top: 12px;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #fff;
+      }
+
+      .year {
+        margin-top: 6px;
+        color: var(--gold);
+        font-weight: 700;
+      }
+
+      .tagline {
+        margin-top: 12px;
+        color: #dcecff;
+        font-weight: 600;
+      }
+
+      .warning {
+        color: var(--rose);
+      }
+
+      @media (max-width: 1100px) {
+        .grid-4,
+        .grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 900px) {
+        .topbar,
+        .hero-grid,
+        .grid-2 {
+          grid-template-columns: 1fr;
+          flex-direction: column;
+        }
+
+        .topbar {
+          border-radius: 28px;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          width: min(calc(100% - 18px), var(--max));
+        }
+
+        .grid-4,
+        .grid-3,
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-grid,
+        .card,
+        .plan,
+        .banner {
+          padding: 22px;
+        }
+
+        .hero-copy h2 {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark">CB</div>
+          <div>
+            <p class="eyebrow">Premium Discord Bot Development</p>
+            <h1>CyberBot Nexus</h1>
+          </div>
+        </div>
+        <nav class="topnav">
+          <a href="#home">Home</a>
+          <a href="#start">Start Here</a>
+          <a href="#plans">Plans</a>
+          <a href="#process">Process</a>
+          <a href="#requirements">Requirements</a>
+          <a href="#policy">Policy</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+        </nav>
+      </header>
+
+      <section class="hero" id="home">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Performance. Scalability. Reliability.</p>
+            <h2>Custom Discord bots with premium commands, systems, and support.</h2>
+            <p class="lead">
+              CyberBot Nexus builds custom Discord bots for communities that want smarter
+              automation, clean moderation, strong support flow, and a setup that feels built for
+              their server instead of copied from everyone else.
+            </p>
+            <div class="hero-actions" style="margin-top: 24px">
+              <a class="button primary" href="#plans">View Plans</a>
+              <a class="button secondary" href="https://cash.app/$DallesK1n" target="_blank" rel="noreferrer">Pay With CashApp</a>
+              <a class="button secondary" href="https://discord.gg/gMyw69D4v6" target="_blank" rel="noreferrer">Join Discord</a>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="card">
+              <p class="card-label">Quick Start</p>
+              <ul class="list">
+                <li>1. Choose a package</li>
+                <li>2. Pay through CashApp</li>
+                <li>3. Join the Discord server</li>
+                <li>4. Open a support ticket</li>
+                <li>5. Upload proof and project details</li>
+              </ul>
+            </div>
+            <div class="card">
+              <p class="card-label">Payment</p>
+              <h3 style="margin-top: 14px; font-size: 1.9rem; color: #fff">$DallesK1n</h3>
+              <p class="muted">Payment is required before development begins.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="start">
+        <div class="section-head">
+          <p class="eyebrow">Start Here</p>
+          <h3>Everything important is split into clear sections.</h3>
+          <p class="muted">This upload version is designed to be easier to navigate and easier to scan.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <p class="eyebrow">Plans</p>
+            <h4>Pick a package</h4>
+            <p class="muted">Compare Starter, Growth, Pro, and Elite quickly.</p>
+            <div class="action-row" style="margin-top: 16px">
+              <a class="button secondary" href="#plans">Go To Plans</a>
+            </div>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Support</p>
+            <h4>Need help ordering?</h4>
+            <p class="muted">Join the Discord server and prepare screenshots or proof of payment.</p>
+            <div class="action-row" style="margin-top: 16px">
+              <a class="button secondary" href="https://discord.gg/gMyw69D4v6" target="_blank" rel="noreferrer">Open Discord</a>
+            </div>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Policies</p>
+            <h4>Read the important pages</h4>
+            <p class="muted">Privacy, terms, and staff access information are separated out cleanly.</p>
+            <div class="action-row" style="margin-top: 16px">
+              <a class="button secondary" href="/privacy.html">Privacy</a>
+              <a class="button secondary" href="/terms.html">Terms</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="plans">
+        <div class="section-head">
+          <p class="eyebrow">Plans</p>
+          <h3>Monthly and yearly bot packages</h3>
+          <p class="muted">Choose the level that fits your server size, activity, and feature needs.</p>
+        </div>
+        <div class="grid-4">
+          <article class="plan">
+            <p class="eyebrow">Starter</p>
+            <h4>Simple and affordable</h4>
+            <div class="price">$3 / Month</div>
+            <div class="year">$30 / Year</div>
+            <p class="tagline">Ideal for personal or small servers</p>
+            <ul class="compact">
+              <li>Basic bot setup</li>
+              <li>Essential commands</li>
+              <li>Standard support</li>
+            </ul>
+          </article>
+          <article class="plan">
+            <p class="eyebrow">Growth</p>
+            <h4>For growing communities</h4>
+            <div class="price">$10 / Month</div>
+            <div class="year">$100 / Year</div>
+            <p class="tagline">Best for growing communities</p>
+            <ul class="compact">
+              <li>Advanced commands</li>
+              <li>Auto moderation</li>
+              <li>Basic economy system</li>
+              <li>Priority setup</li>
+            </ul>
+          </article>
+          <article class="plan">
+            <p class="eyebrow">Pro</p>
+            <h4>Built for active servers</h4>
+            <div class="price">$15 / Month</div>
+            <div class="year">$150 / Year</div>
+            <p class="tagline">Built for active communities</p>
+            <ul class="compact">
+              <li>Custom commands</li>
+              <li>Ticket system</li>
+              <li>Auto roles</li>
+              <li>Economy system</li>
+              <li>Priority support</li>
+            </ul>
+          </article>
+          <article class="plan">
+            <p class="eyebrow">Elite</p>
+            <h4>Maximum package</h4>
+            <div class="price">$25 / Month</div>
+            <div class="year">$250 / Year</div>
+            <p class="tagline">Maximum performance package</p>
+            <ul class="compact">
+              <li>Everything in Pro</li>
+              <li>Advanced automation systems</li>
+              <li>Full customization</li>
+              <li>Faster updates</li>
+              <li>Premium support</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="process">
+        <div class="section-head">
+          <p class="eyebrow">Process</p>
+          <h3>How the order flow works</h3>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <p class="eyebrow">Step 1</p>
+            <h4>Choose your package</h4>
+            <p class="muted">Pick the plan that matches your server and features.</p>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Step 2</p>
+            <h4>Pay and join Discord</h4>
+            <p class="muted">Send payment through CashApp and join the support server.</p>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Step 3</p>
+            <h4>Open your request</h4>
+            <p class="muted">Share your bot needs, screenshots, and proof of purchase.</p>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Step 4</p>
+            <h4>Work with support</h4>
+            <p class="muted">Reply with details while the project is being reviewed and built.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section grid-2" id="requirements">
+        <article class="banner">
+          <p class="eyebrow">Requirement</p>
+          <h4>Starter and Growth need a setup channel</h4>
+          <p class="muted">
+            Starter and Growth clients must create a dedicated Discord channel for setup and
+            support.
+          </p>
+          <p class="warning"><strong>Service will not begin until this channel is created.</strong></p>
+        </article>
+        <article class="banner">
+          <p class="eyebrow">Access</p>
+          <h4>Portal and ticket features need the live backend</h4>
+          <p class="muted">
+            This uploaded static version is for the public site. The full ticket portal, staff
+            tools, live messaging, and account system require the Node backend to run.
+          </p>
+        </article>
+      </section>
+
+      <section class="section" id="policy">
+        <div class="section-head">
+          <p class="eyebrow">Policy</p>
+          <h3>Important service rules</h3>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <p class="eyebrow">Do Not</p>
+            <ul class="compact">
+              <li>Hide the required support channel</li>
+              <li>Edit or replace the required advertisement</li>
+              <li>Delete or archive the required channel</li>
+              <li>Attempt to bypass service rules</li>
+            </ul>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Refunds</p>
+            <p class="muted">
+              Refunds are available only during the review period before final approval if the
+              delivered result is not satisfactory.
+            </p>
+            <div class="action-row" style="margin-top: 18px">
+              <a class="button secondary" href="/privacy.html">Privacy Policy</a>
+              <a class="button secondary" href="/terms.html">Terms of Service</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
